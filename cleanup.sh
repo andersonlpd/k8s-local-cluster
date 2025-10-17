@@ -53,15 +53,6 @@ cleanup() {
         print_status "No cluster named '${cluster_name}' found."
     fi
     
-    # Clean up Docker images (optional)
-    read -p "Do you want to remove the sample app Docker image? (y/N): " -n 1 -r
-    echo
-    if [[ $REPLY =~ ^[Yy]$ ]]; then
-        # Ajuste a imagem conforme o seu contexto; mantido como exemplo
-        docker rmi local-o11y/web-app:latest 2>/dev/null || true
-        print_success "Docker image removed!"
-    fi
-    
     print_success "Cleanup completed!"
 }
 
